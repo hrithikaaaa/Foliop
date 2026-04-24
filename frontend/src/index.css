@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: #FEFDF8;
+    color: #1A1209;
+  }
+  h1, h2, h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-ink-900 text-cream-50 font-body font-medium px-5 py-2.5 rounded-lg
+           hover:bg-ink-700 active:scale-95 transition-all duration-150 
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100;
+  }
+  .btn-secondary {
+    @apply bg-cream-200 text-ink-800 font-body font-medium px-5 py-2.5 rounded-lg
+           border border-cream-300 hover:bg-cream-300 active:scale-95 transition-all duration-150
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-danger {
+    @apply bg-rust-500 text-white font-body font-medium px-5 py-2.5 rounded-lg
+           hover:bg-rust-600 active:scale-95 transition-all duration-150
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .input-field {
+    @apply w-full bg-white border border-cream-300 rounded-lg px-4 py-3 
+           font-body text-ink-900 placeholder-ink-500
+           focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400
+           transition-all duration-150;
+  }
+  .card {
+    @apply bg-white rounded-2xl border border-cream-200 shadow-sm hover:shadow-md transition-shadow duration-200;
+  }
+  .page-container {
+    @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 text-xs font-mono font-medium px-2.5 py-1 rounded-full;
+  }
+  .badge-available {
+    @apply badge bg-green-50 text-green-700 border border-green-200;
+  }
+  .badge-unavailable {
+    @apply badge bg-red-50 text-red-600 border border-red-200;
+  }
+  .badge-status {
+    @apply badge bg-amber-50 text-amber-700 border border-amber-200;
+  }
+  .skeleton {
+    @apply bg-cream-200 rounded animate-pulse;
+  }
+}
+
+/* Decorative texture overlay */
+.paper-texture {
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c4a882' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Modal backdrop */
+.modal-backdrop {
+  animation: backdropIn 0.2s ease forwards;
+}
+@keyframes backdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.modal-panel {
+  animation: modalIn 0.25s ease forwards;
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(20px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #FBF8EF; }
+::-webkit-scrollbar-thumb { background: #ECD9B4; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #C4A882; }
